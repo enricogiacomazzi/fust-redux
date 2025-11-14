@@ -19,7 +19,8 @@ export const scoreSlice = createSlice({
     },
     selectors: {
         getScore: s => s,
-        getHome: s => s.home
+        getHome: s => s.home,
+        getAway: s => s.away
     }
 });
 

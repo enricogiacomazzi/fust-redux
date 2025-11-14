@@ -16,3 +16,8 @@ body {
 .container > h1 {
   margin: 0 10px;
 }
+
+
+.done {
+  color: cornflowerblue;
+}

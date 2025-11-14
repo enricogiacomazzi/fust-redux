@@ -1,12 +1,10 @@
 import './App.css';
 import {useDispatch, useSelector} from 'react-redux';
 import { scoreSlice } from './store/scoreSlice';
+import { TodoList } from './components/TodoList';
+import { todoSlice } from './store/todoSlice';
 
 function App() {
-
-  const home = useSelector(scoreSlice.selectors.getHome);
-  const score = useSelector(scoreSlice.selectors.getScore);
-  console.log('ciao',  home);
   const dispach = useDispatch();
 
   function homeHandler() {
@@ -21,15 +19,24 @@ function App() {
     dispach(scoreSlice.actions.reset());
   }
 
+  function tmp() {
+    dispach(todoSlice.actions.toggleDone({todo: {id: '2'}}));
+  }
+
 
   console.log('render');
 
   return (
-    <div className="container">
-      <h1 onClick={homeHandler}>{score.home}</h1>
-      <h1 onClick={reset}>-</h1>
-      <h1 onClick={awayHandler}>{score.away}</h1>
-    </div>
+    <>
+        <TodoList />
+        <button onClick={tmp}>aaaa</button>
+    </>
+
+    // <div className="container">
+    //   <h1 onClick={homeHandler}>{home}</h1>
+    //   <h1 onClick={reset}>-</h1>
+    //   <h1 onClick={awayHandler}>{away}</h1>
+    // </div>
   )
 }
 
