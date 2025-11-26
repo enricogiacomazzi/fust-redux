@@ -21,3 +21,7 @@ body {
 .done {
   color: cornflowerblue;
 }
+
+button {
+  margin-left: 5px;
+}
