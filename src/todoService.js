@@ -2,9 +2,14 @@ import axios from "axios";
 
 const baseUrl = 'http://localhost:3000/todos';
 
+const delay = time => new Promise(r => {
+    setTimeout(() => r(), time);
+});
+
 export async function getRemoteTodos() {
-    const res = await axios.get(baseUrl);
-    return res.data;
+    const pippo = await axios.get(baseUrl);
+    await delay(4000);
+    return pippo.data;
 }
 
 export async function addRemoteTodo(text) {
